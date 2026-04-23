@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Consumer Deal Radar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ──────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <div class="logo-icon">🇮🇳</div>
+        <div class="logo-text">
+          <span class="logo-title">India Consumer Deal Radar</span>
+          <span class="logo-sub">Early-stage D2C &amp; consumer startups</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="last-updated">
+        <span class="pulse-dot"></span>
+        Updated: <strong id="last-updated-text">Today, 23 Apr 2026</strong>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">
+        <span class="theme-icon" id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── STATS BAR ────────────────────────────────────────────── -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-value" id="stat-total">25</span>
+      <span class="stat-label">Startups Tracked</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-value" id="stat-meta">22</span>
+      <span class="stat-label">Meta Advertisers</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-value" id="stat-funding">14</span>
+      <span class="stat-label">Recent Deals</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-value" id="stat-cohorts">8</span>
+      <span class="stat-label">Cohort Companies</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-value">12</span>
+      <span class="stat-label">Sectors Covered</span>
+    </div>
+  </div>
+
+  <!-- ── FILTERS ──────────────────────────────────────────────── -->
+  <div class="filters-bar">
+    <div class="filters-left">
+      <div class="filter-group">
+        <label class="filter-label">Sector</label>
+        <div class="select-wrapper">
+          <select class="filter-select" id="sector-filter">
+            <option value="all">All Sectors</option>
+            <option value="snacks">Snacks &amp; Beverages</option>
+            <option value="skincare">Skincare &amp; Beauty</option>
+            <option value="jewellery">Jewellery</option>
+            <option value="petcare">Pet Care</option>
+            <option value="fragrance">Fragrance</option>
+            <option value="apparel">Apparel &amp; Fashion</option>
+            <option value="homeliving">Home &amp; Living</option>
+            <option value="babykids">Baby &amp; Kids</option>
+            <option value="health">Health &amp; Wellness</option>
+            <option value="nutraceuticals">Nutraceuticals</option>
+            <option value="food">Food &amp; Grocery</option>
+            <option value="sports">Sports &amp; Fitness</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Stage</label>
+        <div class="select-wrapper">
+          <select class="filter-select" id="stage-filter">
+            <option value="all">All Stages</option>
+            <option value="Pre-seed">Pre-seed</option>
+            <option value="Seed">Seed</option>
+            <option value="Series A">Series A</option>
+            <option value="Series B">Series B+</option>
+            <option value="Bootstrapped">Bootstrapped</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="filters-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Search startups, founders, sectors…"
+        />
+        <button class="search-clear" id="search-clear" style="display:none">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TABS ─────────────────────────────────────────────────── -->
+  <div class="tabs-container">
+    <div class="tabs">
+      <button class="tab active" data-tab="metaAds">
+        <span class="tab-icon">📱</span>
+        <span class="tab-label">Meta Ads Active</span>
+        <span class="tab-count" id="count-metaAds">22</span>
+      </button>
+      <button class="tab" data-tab="funding">
+        <span class="tab-icon">💰</span>
+        <span class="tab-label">Recent Funding</span>
+        <span class="tab-count" id="count-funding">14</span>
+      </button>
+      <button class="tab" data-tab="accelerator">
+        <span class="tab-icon">🚀</span>
+        <span class="tab-label">Accelerator Cohorts</span>
+        <span class="tab-count" id="count-accelerator">8</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── MAIN CONTENT ─────────────────────────────────────────── -->
+  <main class="main-content">
+    <!-- Meta Ads Panel -->
+    <div class="tab-panel active" id="panel-metaAds">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <h2 class="panel-title">🔥 Startups Running Serious Meta Ad Campaigns</h2>
+          <p class="panel-subtitle">Brands actively spending on Facebook &amp; Instagram Ads — a strong TOFU signal of marketing velocity</p>
+        </div>
+        <div class="sort-group">
+          <label class="filter-label">Sort by</label>
+          <div class="select-wrapper">
+            <select class="filter-select" id="sort-metaAds">
+              <option value="ads-desc">Most Active Ads</option>
+              <option value="spend-desc">Highest Spend</option>
+              <option value="founded-desc">Most Recent</option>
+              <option value="name-asc">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="cards-grid" id="grid-metaAds"></div>
+      <div class="empty-state" id="empty-metaAds" style="display:none">
+        <span class="empty-icon">🔍</span>
+        <p>No startups match your current filters</p>
+      </div>
+    </div>
+
+    <!-- Funding Panel -->
+    <div class="tab-panel" id="panel-funding">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <h2 class="panel-title">💸 Recent Pre-seed &amp; Seed Deals — Indian Consumer</h2>
+          <p class="panel-subtitle">Freshly funded consumer startups across categories — deals from the last 90 days</p>
+        </div>
+        <div class="sort-group">
+          <label class="filter-label">Sort by</label>
+          <div class="select-wrapper">
+            <select class="filter-select" id="sort-funding">
+              <option value="date-desc">Most Recent</option>
+              <option value="amount-desc">Largest Deal</option>
+              <option value="stage-asc">Stage</option>
+              <option value="name-asc">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="cards-grid" id="grid-funding"></div>
+      <div class="empty-state" id="empty-funding" style="display:none">
+        <span class="empty-icon">🔍</span>
+        <p>No startups match your current filters</p>
+      </div>
+    </div>
+
+    <!-- Accelerator Panel -->
+    <div class="tab-panel" id="panel-accelerator">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <h2 class="panel-title">🎓 Accelerator &amp; Cohort Companies</h2>
+          <p class="panel-subtitle">Indian consumer startups in top accelerators — Surge, YC, Antler, 100X.VC &amp; more</p>
+        </div>
+        <div class="sort-group">
+          <label class="filter-label">Sort by</label>
+          <div class="select-wrapper">
+            <select class="filter-select" id="sort-accelerator">
+              <option value="accelerator-asc">Accelerator</option>
+              <option value="founded-desc">Most Recent</option>
+              <option value="name-asc">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="cards-grid" id="grid-accelerator"></div>
+      <div class="empty-state" id="empty-accelerator" style="display:none">
+        <span class="empty-icon">🔍</span>
+        <p>No startups match your current filters</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── MODAL ─────────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
